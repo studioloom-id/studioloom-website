@@ -802,3 +802,5 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed-points dd { max-width: 38ch; }
 @media (max-width: 1024px) { .ed-points { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .ed-points { grid-template-columns: 1fr; } }
+/* intro copy: same size as the terracotta subtitle above it */
+.ed .ed-lede { font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.7; }
