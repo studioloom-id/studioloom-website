@@ -48,6 +48,23 @@ function slashSchema(node) {
   return node;
 }
 
+
+// Journal/editorial shortcode: <ed-img name="slug" alt="..." [eager] [sizes="..."]> expands to a
+// <picture> (AVIF/WebP/JPEG, 720w + 1440w) for any photo in assets/images/solanki-residence.
+// Lets article authors place an image with one line and no cropping (natural 3:2 ratio).
+function expandEdImg(html) {
+  return html.replace(/<ed-img\s+([^>]*?)\s*\/?>(?:<\/ed-img>)?/g, (m, attrs) => {
+    const get = (k) => (attrs.match(new RegExp(`${k}="([^"]*)"`)) || [])[1];
+    const name = get('name');
+    const alt = get('alt') || '';
+    const sizes = get('sizes') || '100vw';
+    const eager = /\beager\b/.test(attrs);
+    const base = `/assets/images/solanki-residence/${name}`;
+    const set = (ext) => `${base}-full-sm.${ext} 720w, ${base}-full.${ext} 1440w`;
+    return `<picture><source srcset="${set('avif')}" sizes="${sizes}" type="image/avif"><source srcset="${set('webp')}" sizes="${sizes}" type="image/webp"><img srcset="${set('jpg')}" sizes="${sizes}" src="${base}-full.jpg" alt="${esc(alt)}" width="1440" height="960" loading="${eager ? 'eager' : 'lazy'}"></picture>`;
+  });
+}
+
 const nap = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'nap.json'), 'utf8'));
 const nav = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'nav.json'), 'utf8'));
 const shellTemplate = fs.readFileSync(path.join(__dirname, 'partials', 'shell.html'), 'utf8');
@@ -367,7 +384,7 @@ function buildPage(meta, body) {
   if (meta.schema?.service) schemaBlocks.push(serviceSchema(meta, meta.schema.service));
   if (meta.schema?.faq) schemaBlocks.push(faqSchema(meta.schema.faq));
 
-  let fullBody = body;
+  let fullBody = expandEdImg(body);
   if (meta.schema?.faq) fullBody += renderFaqSection(meta.schema.faq, meta.faqImage);
 
   const ogImage = meta.ogImage ? `${SITE_URL}${meta.ogImage}` : `${SITE_URL}/assets/images/og/default-og.jpg`;

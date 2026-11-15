@@ -665,3 +665,109 @@ a.footer-contact-value:hover { color: var(--terracotta); }
   .gallery-track img { height: 300px; }
   .project-row { grid-template-columns: 1fr; gap: 0.8rem; }
 }
+
+/* ============ JOURNAL / EDITORIAL ARTICLE ============
+   Reusable blocks for Journal articles (see src/pages/journal/*.html):
+   .ed-head, .ed-lede, .ed-full, .ed-split(.rev), .ed-pair, .ed-trio, .ed-text, .ed-statement,
+   .ed-fig + figcaption, .ed-ph (placeholder for a drawing or photo still to come).
+   Images are never cropped: they keep their own ratio. */
+.ed { background: var(--bone); }
+.ed section { padding: 0; }
+.ed-head { padding: 10rem var(--pad-h) 3rem; max-width: 1100px; }
+.ed-head .breadcrumb { position: static; margin-bottom: 2.4rem; }
+.ed-head h1 {
+  font-family: var(--font-display); font-weight: 300; line-height: 1.04; letter-spacing: -0.015em;
+  font-size: clamp(2.8rem, 6vw, 5.4rem); color: var(--umber);
+}
+.ed-head .ed-sub {
+  font-family: var(--font-display); font-style: italic; font-weight: 300; color: var(--terracotta);
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.25; margin-top: 1rem;
+}
+.ed-lede {
+  padding: 1rem var(--pad-h) 4.5rem; max-width: 980px;
+  font-family: var(--font-display); font-weight: 400; color: var(--espresso);
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem); line-height: 1.45;
+}
+.ed-gap { padding: 5.5rem 0; }
+.ed-gap-lg { padding: 7.5rem 0; }
+
+.ed-fig { margin: 0; }
+.ed-fig picture, .ed-fig img { display: block; width: 100%; height: auto; }
+.ed-fig figcaption, .ed-cap {
+  font-family: var(--font-body); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--greige); margin-top: 0.9rem; line-height: 1.6;
+}
+.ed-full { padding: 0 !important; }
+.ed-full figcaption { padding: 0 var(--pad-h); }
+.ed-inset { padding: 0 var(--pad-h) !important; }
+
+.ed-split {
+  display: grid; grid-template-columns: 5fr 7fr; gap: 5rem; align-items: center;
+  padding: 0 var(--pad-h) !important;
+}
+.ed-split.rev { grid-template-columns: 7fr 5fr; }
+.ed-split.rev .ed-split-text { order: 2; }
+.ed-split.top { align-items: start; }
+.ed-split > * { min-width: 0; }
+.ed-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; padding: 0 var(--pad-h) !important; }
+.ed-pair.offset > :last-child { margin-top: 6rem; }
+.ed-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: start; padding: 0 var(--pad-h) !important; }
+.ed-pair > *, .ed-trio > * { min-width: 0; }
+
+.ed-text { padding: 0 var(--pad-h) !important; max-width: calc(620px + 2 * var(--pad-h)); }
+.ed-text.indent { margin-left: 8vw; }
+.ed-text .section-title, .ed-split-text .section-title { margin-bottom: 1.6rem; }
+.ed-text .body-copy, .ed-split-text .body-copy { max-width: 560px; }
+.ed-split-text .section-label, .ed-text .section-label { margin-bottom: 1rem; }
+
+.ed-statement {
+  padding: 0 var(--pad-h) !important; max-width: calc(980px + 2 * var(--pad-h));
+  font-family: var(--font-display); font-weight: 300; color: var(--umber);
+  font-size: clamp(1.8rem, 3.2vw, 3rem); line-height: 1.22; letter-spacing: -0.01em;
+}
+.ed-statement em { color: var(--terracotta); }
+
+/* short labelled points: no boxes, no rules, just a quiet label over a sentence */
+.ed-points { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3rem; margin-top: 2rem; max-width: 640px; }
+.ed-points dt { font-weight: 500; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.3rem; }
+.ed-points dd { font-size: var(--text-body); line-height: 1.7; color: var(--espresso); }
+
+/* two plain columns: what design can change / what it cannot */
+.ed-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding: 0 var(--pad-h) !important; max-width: 1100px; }
+.ed-cols h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; color: var(--umber); margin-bottom: 1rem; }
+.ed-cols h3 em { color: var(--terracotta); }
+.ed-cols p { font-size: var(--text-body); line-height: 1.8; color: var(--espresso); }
+.ed-cols p + p { margin-top: 0.9rem; }
+
+/* placeholder for a plan or photo that is still to be supplied */
+.ed-ph {
+  background: var(--sand); width: 100%; display: flex; align-items: center; justify-content: center;
+  color: var(--greige); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; text-align: left; padding: 1.5rem;
+}
+
+.ed-step { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--terracotta); display: block; margin-bottom: 0.6rem; }
+.ed-end { padding: 0 var(--pad-h) 3rem !important; }
+.ed-end .hero-actions { margin-top: 2rem; }
+
+.journal-list { padding: var(--pad-v) var(--pad-h); }
+.journal-entry { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; text-decoration: none; color: inherit; max-width: 1200px; }
+.journal-entry .section-title { transition: color 0.3s; }
+.journal-entry:hover .section-title { color: var(--terracotta); }
+.journal-entry picture, .journal-entry img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 1024px) {
+  .ed-split, .ed-split.rev { grid-template-columns: 1fr; gap: 2.2rem; }
+  .ed-split.rev .ed-split-text { order: 0; }
+  .ed-cols { grid-template-columns: 1fr; gap: 2.6rem; }
+  .ed-trio { grid-template-columns: 1fr 1fr; }
+  .journal-entry { grid-template-columns: 1fr; gap: 2rem; }
+  .ed-text.indent { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .ed-head { padding-top: 8rem; }
+  .ed-gap { padding: 3.5rem 0; }
+  .ed-gap-lg { padding: 4.5rem 0; }
+  .ed-pair, .ed-trio { grid-template-columns: 1fr; gap: 1.6rem; }
+  .ed-pair.offset > :last-child { margin-top: 0; }
+  .ed-points { grid-template-columns: 1fr; }
+}
