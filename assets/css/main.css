@@ -750,7 +750,7 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed-end .hero-actions { margin-top: 2rem; }
 
 .journal-list { padding: var(--pad-v) var(--pad-h); }
-.journal-entry { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; text-decoration: none; color: inherit; max-width: 1200px; }
+.journal-entry { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; text-decoration: none; color: inherit; }
 .journal-entry .section-title { transition: color 0.3s; }
 .journal-entry:hover .section-title { color: var(--terracotta); }
 .journal-entry picture, .journal-entry img { display: block; width: 100%; height: auto; }
