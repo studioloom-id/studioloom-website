@@ -771,3 +771,5 @@ a.footer-contact-value:hover { color: var(--terracotta); }
   .ed-pair.offset > :last-child { margin-top: 0; }
   .ed-points { grid-template-columns: 1fr; }
 }
+@media (max-width: 1024px) { .ed { --pad-h: 2rem; } }
+@media (max-width: 640px) { .ed { --pad-h: 1.4rem; } }
