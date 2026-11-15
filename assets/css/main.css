@@ -813,3 +813,6 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 @media (max-width: 640px) { .ed-split.wide-text .ed-points { grid-template-columns: 1fr; } }
 /* intro copy: same size as body text in every other section */
 .ed .ed-lede { font-size: var(--text-body); line-height: 1.8; max-width: calc(620px + 2 * var(--pad-h)); }
+.ed-split.wide-text.rev { grid-template-columns: 5fr 7fr; }
+.ed-split.wide-text .ed-split-text .hero-actions { margin-top: 2rem; }
+@media (max-width: 1024px) { .ed-split.wide-text.rev { grid-template-columns: 1fr; } .ed-split.wide-text.rev .ed-split-text { order: 0; } }
