@@ -778,3 +778,15 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed .section-title { font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.2; }
 .ed .section-title.ed-h3 { font-size: clamp(1.3rem, 1.7vw, 1.55rem); }
 .ed .section-label { font-size: 0.66rem; }
+
+/* Journal article: Jost everywhere; Cormorant only for the page title and the pull statement */
+.ed .ed-sub, .ed .ed-lede, .ed .section-title, .ed .ed-cols h3, .ed .ed-step {
+  font-family: var(--font-body); font-style: normal; letter-spacing: 0;
+}
+.ed .section-title em, .ed .ed-cols h3 em, .ed .ed-sub { font-style: normal; }
+.ed .ed-sub { font-weight: 300; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.5; }
+.ed .ed-lede { font-weight: 300; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.75; }
+.ed .section-title { font-weight: 300; font-size: clamp(1.4rem, 1.9vw, 1.7rem); line-height: 1.3; }
+.ed .section-title.ed-h3 { font-weight: 400; font-size: clamp(1.1rem, 1.4vw, 1.25rem); }
+.ed .ed-cols h3 { font-weight: 400; font-size: 1.15rem; }
+.ed .ed-step { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
