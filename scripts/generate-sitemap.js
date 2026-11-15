@@ -44,7 +44,8 @@ function main() {
   const entries = urls
     .map((url) => {
       const { priority, changefreq } = priorityFor(url);
-      const loc = `${SITE_URL}${url === '/' ? '/' : url}`;
+      // Preferred URL form: trailing slash on every page path (the server redirects the no-slash form to it)
+      const loc = `${SITE_URL}${url === '/' || url.endsWith('/') ? url : `${url}/`}`;
       return `  <url>\n    <loc>${loc}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
     })
     .join('\n');

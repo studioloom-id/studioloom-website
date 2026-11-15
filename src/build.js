@@ -9,6 +9,45 @@ const crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 const SITE_URL = 'https://studioloom.co.in';
 
+// Preferred URL form: every page path ends with "/" (the live server 301s the no-slash form to it).
+// Query strings and #fragments are kept. Files (assets, favicons) and the root are left alone.
+function slashPath(p) {
+  const m = p.match(/^([^?#]*)([?#].*)?$/);
+  const pathPart = m[1];
+  const rest = m[2] || '';
+  if (pathPart === '' || pathPart.endsWith('/')) return p;
+  if (/\.[a-z0-9]+$/i.test(pathPart.split('/').pop())) return p;
+  return `${pathPart}/${rest}`;
+}
+// Same for a full URL on this site: https://studioloom.co.in -> https://studioloom.co.in/, .../studio -> .../studio/
+function slashAbsolute(u) {
+  if (u === SITE_URL) return `${SITE_URL}/`;
+  if (u.startsWith(`${SITE_URL}/`) || u.startsWith(`${SITE_URL}?`) || u.startsWith(`${SITE_URL}#`)) {
+    return SITE_URL + slashPath(u.slice(SITE_URL.length) || '/');
+  }
+  return u;
+}
+// Rewrite every internal page link in finished HTML (nav, footer, buttons, cards, breadcrumbs, FAQ links).
+function slashifyHtml(html) {
+  return html.replace(/href="([^"]*)"/g, (m, url) => {
+    if (url.startsWith(`${SITE_URL}`)) return `href="${slashAbsolute(url)}"`;
+    if (url.startsWith('/') && !url.startsWith('//')) return `href="${slashPath(url)}"`;
+    return m;
+  });
+}
+// Schema URL properties (url, @id, item) on this site use the preferred form too.
+function slashSchema(node) {
+  if (Array.isArray(node)) return node.map(slashSchema);
+  if (node && typeof node === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(node)) {
+      out[k] = (k === 'url' || k === '@id' || k === 'item') && typeof v === 'string' ? slashAbsolute(v) : slashSchema(v);
+    }
+    return out;
+  }
+  return node;
+}
+
 const nap = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'nap.json'), 'utf8'));
 const nav = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'nav.json'), 'utf8'));
 const shellTemplate = fs.readFileSync(path.join(__dirname, 'partials', 'shell.html'), 'utf8');
@@ -303,19 +342,19 @@ function versionAssets(html) {
 }
 
 function buildPage(meta, body) {
-  const canonical = `${SITE_URL}${meta.url === '/' ? '' : meta.url}`;
+  const canonical = `${SITE_URL}${slashPath(meta.url)}`;
 
   // Standalone pages (e.g. /links) skip the site nav, footer and main.css: just head + the page's own markup
   if (meta.standalone) {
     const ogImage = meta.ogImage ? `${SITE_URL}${meta.ogImage}` : `${SITE_URL}/assets/images/og/default-og.jpg`;
-    return standaloneTemplate
+    return slashifyHtml(standaloneTemplate
       .replace(/{{TITLE}}/g, esc(meta.title))
       .replace(/{{DESCRIPTION}}/g, esc(meta.description))
       .replace(/{{ROBOTS}}/g, meta.robots || 'index, follow')
       .replace(/{{CANONICAL}}/g, canonical)
       .replace(/{{OG_IMAGE}}/g, ogImage)
       .replace(/{{EXTRA_HEAD}}/g, meta.extraHead || '')
-      .replace(/{{BODY}}/g, body);
+      .replace(/{{BODY}}/g, body));
   }
   const schemaBlocks = [];
 
@@ -366,14 +405,14 @@ function buildPage(meta, body) {
     .replace(/{{OG_TYPE}}/g, meta.ogType || 'website')
     .replace(/{{OG_IMAGE}}/g, ogImage)
     .replace(/{{PRELOAD}}/g, preload)
-    .replace(/{{SCHEMA}}/g, schemaBlocks.map(renderSchemaTag).join('\n'))
+    .replace(/{{SCHEMA}}/g, schemaBlocks.map((b) => renderSchemaTag(slashSchema(b))).join('\n'))
     .replace(/{{EXTRA_HEAD}}/g, meta.extraHead || '')
     .replace(/{{NAV}}/g, renderNav({ solid: !!meta.solidNav }))
     .replace(/{{BODY}}/g, fullBody)
     .replace(/{{FOOTER}}/g, renderFooter({ cta: meta.footerCta }))
     .replace(/{{EXTRA_SCRIPTS}}/g, meta.extraScripts || '');
 
-  return versionAssets(html);
+  return versionAssets(slashifyHtml(html));
 }
 
 function outputPathFor(url) {
