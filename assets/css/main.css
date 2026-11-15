@@ -804,3 +804,10 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 @media (max-width: 640px) { .ed-points { grid-template-columns: 1fr; } }
 /* intro copy: same size as the terracotta subtitle above it */
 .ed .ed-lede { font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.7; }
+/* "Start with how you live": wide text column with the six points, portrait photo on the right */
+.ed-split.wide-text { grid-template-columns: 7fr 5fr; }
+.ed-split.wide-text .ed-points { max-width: none; grid-template-columns: 1fr 1fr; margin-top: 2rem; }
+.ed-portrait picture { aspect-ratio: 4 / 5; overflow: hidden; }
+.ed-portrait img { height: 100%; object-fit: cover; object-position: 50% 50%; }
+@media (max-width: 1024px) { .ed-split.wide-text { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .ed-split.wide-text .ed-points { grid-template-columns: 1fr; } }
