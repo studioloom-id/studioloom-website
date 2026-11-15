@@ -797,3 +797,4 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed-gap { padding: 2.75rem 0; }
 .ed-gap-lg { padding: 4rem 0; }
 @media (max-width: 640px) { .ed-gap { padding: 1.75rem 0; } .ed-gap-lg { padding: 2.5rem 0; } }
+.ed-points { max-width: 700px; }
