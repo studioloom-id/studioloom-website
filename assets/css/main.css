@@ -798,3 +798,7 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed-gap-lg { padding: 4rem 0; }
 @media (max-width: 640px) { .ed-gap { padding: 1.75rem 0; } .ed-gap-lg { padding: 2.5rem 0; } }
 .ed-points { max-width: 700px; }
+.ed-points { max-width: 1100px; grid-template-columns: repeat(3, 1fr); gap: 2.2rem 3rem; margin-top: 0; }
+.ed-points dd { max-width: 38ch; }
+@media (max-width: 1024px) { .ed-points { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .ed-points { grid-template-columns: 1fr; } }
