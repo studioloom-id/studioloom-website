@@ -811,3 +811,5 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed-portrait img { height: 100%; object-fit: cover; object-position: 50% 50%; }
 @media (max-width: 1024px) { .ed-split.wide-text { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .ed-split.wide-text .ed-points { grid-template-columns: 1fr; } }
+/* intro copy: same size as body text in every other section */
+.ed .ed-lede { font-size: var(--text-body); line-height: 1.8; max-width: calc(620px + 2 * var(--pad-h)); }
