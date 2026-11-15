@@ -772,7 +772,7 @@ a.footer-contact-value:hover { color: var(--terracotta); }
   .ed-points { grid-template-columns: 1fr; }
 }
 @media (max-width: 1024px) { .ed { --pad-h: 2rem; } }
-@media (max-width: 640px) { .ed { --pad-h: 1.4rem; } }
+@media (max-width: 640px) { .ed { --pad-h: 2rem; } }  /* same side padding as the site's nav, sections and footer */
 
 /* article headings: same scale as the reference editorial (about 25 to 32px) */
 .ed .section-title { font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.2; }
