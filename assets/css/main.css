@@ -808,6 +808,7 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed-split.wide-text { grid-template-columns: 7fr 5fr; }
 .ed-split.wide-text .ed-points { max-width: none; grid-template-columns: 1fr 1fr; margin-top: 2rem; }
 .ed-portrait picture { aspect-ratio: 4 / 5; overflow: hidden; }
+.ed-portrait.native picture { aspect-ratio: 3 / 4; }
 .ed-portrait img { height: 100%; object-fit: cover; object-position: 50% 50%; }
 @media (max-width: 1024px) { .ed-split.wide-text { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .ed-split.wide-text .ed-points { grid-template-columns: 1fr; } }
