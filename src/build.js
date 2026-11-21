@@ -1,4 +1,4 @@
-// Studio Loom static site builder. Local authoring convenience only — GitHub Pages
+// Studio Loom static site builder. Local authoring convenience only, GitHub Pages
 // never runs this; the output committed to the repo is plain flat HTML/CSS/JS.
 // Usage: npm run build
 'use strict';
@@ -75,9 +75,9 @@ function esc(str) {
 }
 
 // Renders a footer social link as a real <a> once nap.json has a URL for it, or as
-// plain (non-clickable) text meanwhile — never ships a placeholder/dead href.
+// plain (non-clickable) text meanwhile, never ships a placeholder/dead href.
 // Inline SVG paths (Simple Icons, CC0) so social icons don't need an external
-// icon-font/CDN request — consistent with the rest of the site's asset budget.
+// icon-font/CDN request, consistent with the rest of the site's asset budget.
 const ICONS = {
   houzz: '<path d="M1.27 0V24H9.32V16.44H14.68V24H22.73V10.37L6.61 5.75V0H1.27Z"/>',
   pinterest:
@@ -85,7 +85,7 @@ const ICONS = {
 };
 
 // Renders a footer social icon as a real <a> once nap.json has a URL for it, or as a
-// dimmed (non-clickable) icon meanwhile — never ships a placeholder/dead href.
+// dimmed (non-clickable) icon meanwhile, never ships a placeholder/dead href.
 function socialIcon(label, url, pathSvg) {
   const svg = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${pathSvg}</svg>`;
   return url
@@ -206,7 +206,7 @@ function websiteSchema() {
 }
 
 function interiorDesignerSchema() {
-  // Only confirmed, real profile URLs belong in sameAs — a placeholder would be
+  // Only confirmed, real profile URLs belong in sameAs, a placeholder would be
   // inaccurate structured data, worse than omitting the field entirely.
   const sameAs = [nap.social.houzz, nap.social.pinterest, nap.social.gbp].filter(Boolean);
   const schema = {
@@ -398,7 +398,7 @@ function buildPage(meta, body) {
   // Preloaded as AVIF, not WebP: the <picture> markup lists <source type="image/avif"> before
   // webp, so any browser that reaches this preload also ends up choosing avif in the picture
   // element itself. Preloading webp while the picture picks avif would fetch BOTH (the
-  // preload, unused, plus the avif the picture actually renders) — strictly worse than no
+  // preload, unused, plus the avif the picture actually renders), strictly worse than no
   // preload. A browser without AVIF support just ignores a `type="image/avif"` preload
   // (per spec, a `type` it can't render means the preload is skipped, not a fallback fetch)
   // and gets the same un-preloaded webp/jpg it always would have.

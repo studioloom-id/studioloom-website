@@ -12,14 +12,14 @@ const SRC_DIR = path.join(ROOT, '_originals');
 const OUT_DIR = path.join(ROOT, 'assets', 'images', 'solanki-residence');
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'image-manifest.json'), 'utf8'));
 
-// [name, width, height, maxKB, formats] — per Step 6 §5.2 / §5.3, extended with a
+// [name, width, height, maxKB, formats], per Step 6 §5.2 / §5.3, extended with a
 // responsive "-sm" tier (half linear size) for the three large derivatives that are
 // actually rendered full-bleed/full-width, so mobile doesn't download desktop pixels,
 // plus AVIF alongside WebP/JPEG for every derivative that's rendered in the browser.
 // `og` stays JPEG-only: it's only ever read by social-share crawlers via the og:image
 // meta tag (never fetched by a visitor's browser), and those crawlers need the widest
 // possible format compatibility, not the smallest file. `thumb` was generated but never
-// referenced by any page template — dropped.
+// referenced by any page template, dropped.
 const ALL = ['jpeg', 'webp', 'avif'];
 const DERIVATIVES = [
   ['hero', 2560, 1440, 200, ALL],
@@ -33,13 +33,13 @@ const DERIVATIVES = [
 ];
 // Opt-in 4:5 portrait tier (manifest entry needs "portrait": true; source must be portrait) —
 // kept out of DERIVATIVES so landscape sources are never cropped into portrait.
-// Opt-in large 3:2 banner tier (manifest entry needs "banner": true; source must be 3:2) — for full-frame
+// Opt-in large 3:2 banner tier (manifest entry needs "banner": true; source must be 3:2), for full-frame
 // page banners that must not be cropped to 16:9.
 const BANNER_DERIVATIVES = [
   ['banner', 2160, 1440, 260, ALL],
   ['banner-sm', 1080, 720, 130, ALL],
 ];
-// Opt-in 3:1 wide tier (manifest entry needs "wide": true) — a deliberate crop for slim text-over-photo bands.
+// Opt-in 3:1 wide tier (manifest entry needs "wide": true), a deliberate crop for slim text-over-photo bands.
 const WIDE_DERIVATIVES = [
   ['wide', 2400, 800, 220, ALL],
   ['wide-sm', 1200, 400, 90, ALL],

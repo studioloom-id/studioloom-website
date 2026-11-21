@@ -25,7 +25,7 @@
       </div>
       <!-- Slides below are deliberately NOT given real src/srcset: a <picture> sitting at
            inset:0 is still geometrically "in viewport" even at opacity:0, so loading="lazy"
-           does not defer it — browsers fetch it immediately regardless. main.js swaps the
+           does not defer it, browsers fetch it immediately regardless. main.js swaps the
            data-src/data-srcset in once the page has finished loading, well before each
            slide is actually due to appear (slides rotate every 3s). -->
       <div class="hero-slide">

@@ -1,4 +1,4 @@
-// Studio Loom — shared site behavior (nav scroll state, fade-up reveal, mobile nav toggle).
+// Studio Loom, shared site behavior (nav scroll state, fade-up reveal, mobile nav toggle).
 (function () {
   const navbar = document.getElementById('navbar');
   if (navbar) {
@@ -30,7 +30,7 @@
     });
   }
 
-  // Hero slides below are positioned inset:0 and merely opacity:0 — geometrically "in
+  // Hero slides below are positioned inset:0 and merely opacity:0, geometrically "in
   // viewport" from the browser's point of view, so loading="lazy" never actually defers
   // them. Instead they ship with no real src at all (see data-src/data-srcset) and we
   // populate those here once the page has finished loading, well ahead of when each

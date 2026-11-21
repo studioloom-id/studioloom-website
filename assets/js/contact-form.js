@@ -1,4 +1,4 @@
-// Studio Loom — enquiry form submission handler.
+// Studio Loom, enquiry form submission handler.
 // The form's `action` (contact page) is the Formspree endpoint; this sends an AJAX POST with
 // an Accept: application/json header (Formspree's AJAX method) so visitors never leave our site.
 // Success: the form is replaced by a thank-you with a WhatsApp button, and GA gets `form_submit`.

@@ -1,9 +1,9 @@
 // One-time migration: adds AVIF + a responsive "-sm" size tier to every image reference
 // in src/pages/**/*.html. Handles three existing markup shapes:
 //   A) <picture><source webp><img jpg></picture>  (hero/service-hero/full/grid everywhere)
-//   B) bare <img src=".../X-full.jpg" ...>          (.split-img-inset — no picture wrapper at all)
+//   B) bare <img src=".../X-full.jpg" ...>          (.split-img-inset, no picture wrapper at all)
 //   C) bare <img src=".../X-full.jpg" ... loading="lazy"> inside .gallery-track (shared carousel)
-// (B) and (C) currently serve JPEG only — no WebP, let alone AVIF — so this is the fix for
+// (B) and (C) currently serve JPEG only, no WebP, let alone AVIF, so this is the fix for
 // a meaningful chunk of the site's images, not just a format upgrade on top of existing WebP.
 // Run with: node scripts/add-avif-responsive.js
 'use strict';
@@ -24,14 +24,14 @@ function walk(dir, out = []) {
 
 const files = walk(path.join(ROOT, 'src', 'pages'));
 
-// Actual pixel width of each derivative and its "-sm" companion — must match
+// Actual pixel width of each derivative and its "-sm" companion, must match
 // scripts/process-images.js's DERIVATIVES table exactly.
 const WIDTHS = {
   hero: [2560, 1280],
   'service-hero': [1440, 720],
   full: [1440, 720],
 };
-// `sizes` per suffix — approximate but strictly better than the fixed-desktop-size status
+// `sizes` per suffix, approximate but strictly better than the fixed-desktop-size status
 // quo. hero/service-hero are always full-bleed; `full` appears both in half-width
 // split-sections and full-width gallery cells, so this is a reasonable middle ground.
 const SIZES = {
@@ -73,7 +73,7 @@ for (const rel of files) {
         `<img srcset="${jpgSrcset}" sizes="${sizesAttr}" src="${base}.jpg"`
       );
     }
-    // grid — no responsive tier (already 800x600, small), just add avif
+    // grid, no responsive tier (already 800x600, small), just add avif
     return (
       `<source srcset="${base}.avif" type="image/avif">${ws}` +
       `<source srcset="${base}.webp" type="image/webp">${ws}` +
@@ -126,7 +126,7 @@ for (const rel of files) {
 
   // --- Pattern C: bare <img> inside .gallery-track (full suffix, no picture wrapper) ---
   // The carousel never displays wider than 480px (see .gallery-track img in main.css), so the
-  // existing "full-sm" (720w) derivative alone is more than enough — no need for the 1440w tier.
+  // existing "full-sm" (720w) derivative alone is more than enough, no need for the 1440w tier.
   const TRACK_PATTERN = new RegExp(
     '<img src="(' + IMG_BASE + '/([a-z0-9-]+)-full)\\.jpg"([^>]*)>',
     'g'
