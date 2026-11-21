@@ -90,7 +90,7 @@ function socialIcon(label, url, pathSvg) {
   const svg = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${pathSvg}</svg>`;
   return url
     ? `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(label)} (opens in a new tab)">${svg}</a>`
-    : `<span class="footer-social-pending" aria-label="${esc(label)} — link coming soon">${svg}</span>`;
+    : `<span class="footer-social-pending" aria-label="${esc(label)}, link coming soon">${svg}</span>`;
 }
 
 // ---------- NAV ----------
