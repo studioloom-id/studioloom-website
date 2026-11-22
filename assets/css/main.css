@@ -820,3 +820,5 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 @media (max-width: 1024px) { .ed-split.wide-text.rev { grid-template-columns: 1fr; } .ed-split.wide-text.rev .ed-split-text { order: 0; } }
 .ed .hero-actions .btn-outline { color: var(--umber); border-color: rgba(33,26,20,0.4); }
 .ed .hero-actions .btn-outline:hover { background: var(--umber); color: var(--bone); border-color: var(--umber); }
+
+.ed-after-points { margin-top: 2rem; }
