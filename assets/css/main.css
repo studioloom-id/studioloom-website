@@ -822,3 +822,5 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed .hero-actions .btn-outline:hover { background: var(--umber); color: var(--bone); border-color: var(--umber); }
 
 .ed-after-points { margin-top: 2rem; }
+.ed-lines { list-style: none; padding: 0; margin: 0; }
+.ed-lines li { margin-bottom: 0.55rem; }
