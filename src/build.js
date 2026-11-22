@@ -245,6 +245,24 @@ function interiorDesignerSchema() {
   return schema;
 }
 
+function blogPostingSchema(page, a) {
+  const url = `${SITE_URL}${slashPath(page.url)}`;
+  const org = { '@type': 'Organization', name: nap.name, url: nap.url };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    headline: a.headline,
+    description: page.description,
+    image: [`${SITE_URL}${a.image}`],
+    author: org,
+    publisher: { ...org, logo: { '@type': 'ImageObject', url: `${nap.url}/assets/images/brand/studio-loom-mark.png` } },
+    datePublished: a.datePublished,
+    dateModified: a.dateModified || a.datePublished,
+    url,
+  };
+}
+
 function breadcrumbSchema(breadcrumb) {
   return {
     '@context': 'https://schema.org',
@@ -382,6 +400,7 @@ function buildPage(meta, body) {
   if (meta.schema?.custom) meta.schema.custom.forEach((s) => schemaBlocks.push(s));
   if (meta.breadcrumb) schemaBlocks.push(breadcrumbSchema(meta.breadcrumb));
   if (meta.schema?.service) schemaBlocks.push(serviceSchema(meta, meta.schema.service));
+  if (meta.schema?.article) schemaBlocks.push(blogPostingSchema(meta, meta.schema.article));
   if (meta.schema?.faq) schemaBlocks.push(faqSchema(meta.schema.faq));
 
   let fullBody = expandEdImg(body);
