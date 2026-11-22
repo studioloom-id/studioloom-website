@@ -135,11 +135,10 @@ function renderNav(opts) {
 function renderFooter(opts = {}) {
   const c = opts.cta || {};
   // Footer CTA band, identical on every page (it is the Studio Loom Consult call to action):
-  // WhatsApp (number from nap.json, message pre-typed) + Talk to us (contact form, Consult preselected)
+  // WhatsApp only (number from nap.json, message pre-typed)
   const waDigits = String(nap.whatsapp).replace(/\D/g, '');
   const defaultButtons = [
     { label: 'Chat on WhatsApp', href: `https://wa.me/${waDigits}?text=${encodeURIComponent("Hi Studio Loom, I'd like to book a Studio Loom Consult.")}`, style: 'primary', external: true },
-    { label: 'Talk to us', href: '/contact?service=Studio%20Loom%20Consult', style: 'outline' },
   ];
   const ctaButtons = (c.buttons || defaultButtons)
     .map((b) => `<a class="${b.style === 'outline' ? 'btn-outline' : 'btn-primary'}" href="${esc(b.href)}"${b.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(b.label)}</a>`)
