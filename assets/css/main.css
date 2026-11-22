@@ -824,3 +824,5 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed-after-points { margin-top: 2rem; }
 .ed-lines { list-style: none; padding: 0; margin: 0; }
 .ed-lines li { margin-bottom: 0.55rem; }
+.ed-lines li { position: relative; padding-left: 1.2rem; }
+.ed-lines li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 5px; height: 5px; border-radius: 50%; background: var(--terracotta); }
