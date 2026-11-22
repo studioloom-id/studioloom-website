@@ -831,3 +831,14 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .ed-portrait.pos-left img { object-position: 0% 50%; }
 .ed .ed-link { color: var(--terracotta); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.2s ease; }
 .ed .ed-link:hover, .ed .ed-link:focus-visible { color: var(--umber); }
+
+/* Gallery items added with their own proportions (portrait and wide): same height as the 3:2 tiles, width follows the image */
+.gallery-track { --gh: calc(min(36vw, 480px) / 1.5); }
+.gallery-track picture.gallery-fit { width: calc(var(--gh) * var(--ar)); }
+.gallery-track picture.gallery-fit img { aspect-ratio: var(--ar); object-fit: contain; }
+.gallery-track picture.on-light { background: var(--bone); }
+@media (max-width: 640px) {
+  .gallery-track { --gh: 300px; }
+  .gallery-track picture.gallery-fit { width: calc(var(--gh) * var(--ar)); }
+  .gallery-track picture.gallery-fit img { height: 300px; }
+}
