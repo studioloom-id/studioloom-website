@@ -842,3 +842,4 @@ a.footer-contact-value:hover { color: var(--terracotta); }
   .gallery-track picture.gallery-fit { width: calc(var(--gh) * var(--ar)); }
   .gallery-track picture.gallery-fit img { height: 300px; }
 }
+.journal-entry + .journal-entry { margin-top: 5rem; }
