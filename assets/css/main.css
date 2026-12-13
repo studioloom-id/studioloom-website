@@ -851,3 +851,4 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 /* Page-level font trial: everything in Jost */
 body.font-jost, body.font-jost * { --font-display: var(--font-body); }
 body.font-jost, body.font-jost * { font-style: normal !important; }
+body.font-jost .nav-logo-loom { font-family: 'Cormorant Garamond', serif; }
