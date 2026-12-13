@@ -853,3 +853,5 @@ body.font-jost, body.font-jost * { --font-display: var(--font-body); }
 body.font-jost, body.font-jost * { font-style: normal !important; }
 body.font-jost .nav-logo-loom { font-family: 'Cormorant Garamond', serif; }
 body.font-jost .footer-logo-loom { font-family: 'Cormorant Garamond', serif; }
+.journal-entry .section-title { font-weight: 300; color: #5C5248; }
+.journal-entry:hover .section-title { color: var(--terracotta); }
