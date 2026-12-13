@@ -860,4 +860,4 @@ body.font-jost .footer-logo-loom { font-family: 'Cormorant Garamond', serif; }
 .ed-head { padding-bottom: 4rem; }
 .ed-head .section-label { display: block; margin-bottom: 1.4rem; }
 .ed-head h1 { max-width: none; line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance; }
-.ed-head h1 + .ed-sub, .ed .ed-head .ed-sub { margin-top: 1.8rem; max-width: 34rem; line-height: 1.6; }
+.ed-head h1 + .ed-sub, .ed .ed-head .ed-sub { margin-top: 1.8rem; max-width: none; line-height: 1.6; }
