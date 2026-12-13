@@ -351,9 +351,8 @@ a.service-card:hover .service-name { color: var(--terracotta); }
 a.svc-card { display: flex; flex-direction: column; align-items: flex-start; background: #fff; padding: 2rem 1.6rem 1.8rem; color: inherit; text-decoration: none; box-shadow: 0 12px 32px rgba(33,26,20,0.1); }
 .svc-icon { width: 36px; height: 36px; margin-bottom: 1.2rem; fill: none; stroke: var(--terracotta); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 a.svc-card .service-desc { margin-bottom: 1.4rem; }
-a.svc-card .learn-more { margin-top: auto; padding-bottom: 2px; border-bottom: 1px solid var(--terracotta); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta); transition: color 0.2s, border-color 0.2s; }
+a.svc-card .learn-more { margin-top: auto; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta); transition: color 0.2s; }
 a.svc-card:hover .service-name, a.svc-card:hover .learn-more { color: #a0503a; }
-a.svc-card:hover .learn-more { border-color: #a0503a; }
 
 /* ============ WORK / PORTFOLIO GRID ============ */
 .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
