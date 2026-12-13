@@ -442,6 +442,7 @@ function buildPage(meta, body) {
     .replace(/{{PRELOAD}}/g, preload)
     .replace(/{{SCHEMA}}/g, schemaBlocks.map((b) => renderSchemaTag(slashSchema(b))).join('\n'))
     .replace(/{{EXTRA_HEAD}}/g, meta.extraHead || '')
+    .replace(/{{BODY_CLASS}}/g, meta.bodyClass ? ` class="${meta.bodyClass}"` : '')
     .replace(/{{NAV}}/g, renderNav({ solid: !!meta.solidNav }))
     .replace(/{{BODY}}/g, fullBody)
     .replace(/{{FOOTER}}/g, renderFooter({ cta: meta.footerCta }))
