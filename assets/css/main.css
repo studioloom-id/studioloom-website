@@ -752,8 +752,10 @@ a.footer-contact-value:hover { color: var(--terracotta); }
 .journal-list { padding: var(--pad-v) var(--pad-h); max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 1.5rem; align-items: start; }
 .journal-entry { display: block; text-decoration: none; color: inherit; }
 .journal-entry > div { padding-top: 1.2rem; }
-.journal-entry .section-title { font-size: 1.5rem; line-height: 1.25; margin-top: 0.4rem; transition: color 0.3s; }
-.journal-entry .body-copy { font-size: 0.9rem; margin-top: 0.6rem !important; }
+.journal-entry .section-title { font-size: 1.6rem; line-height: 1.2; font-weight: 400; margin-top: 0; transition: color 0.3s; }
+.journal-sub { font-size: 1rem; line-height: 1.5; color: var(--greige); margin-top: 0.7rem; }
+.journal-meta { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--greige); margin-top: 0.9rem; }
+.journal-meta .dot { margin: 0 0.7rem; }
 .journal-entry:hover .section-title { color: var(--terracotta); }
 .journal-entry picture, .journal-entry img { display: block; width: 100%; height: auto; }
 
