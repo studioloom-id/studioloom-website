@@ -4,7 +4,7 @@
   "private": true,
   "description": "Studio Loom — studioloom.co.in. Static site, built with a local Node script (no runtime framework, no build step needed by GitHub Pages).",
   "scripts": {
-    "build": "node src/build.js && node scripts/generate-sitemap.js",
+    "build": "node scripts/generate-og-images.js && node src/build.js && node scripts/generate-sitemap.js",
     "process-images": "node scripts/process-images.js"
   },
   "devDependencies": {

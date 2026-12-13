@@ -405,7 +405,12 @@ function buildPage(meta, body) {
   let fullBody = expandEdImg(body);
   if (meta.schema?.faq) fullBody += renderFaqSection(meta.schema.faq, meta.faqImage);
 
-  const ogImage = meta.ogImage ? `${SITE_URL}${meta.ogImage}` : `${SITE_URL}/assets/images/og/default-og.jpg`;
+  // Journal articles: the hero image (generated at 1200x630 by scripts/generate-og-images.js)
+  // is the Open Graph image. Any other page uses its own ogImage, else the site default.
+  const journalSlug = meta.schema?.article && /^\/journal\/[^/]+$/.test(meta.url || '') ? meta.url.split('/').pop() : null;
+  const journalOg = journalSlug && fs.existsSync(path.join(ROOT, 'assets', 'images', 'og', 'journal', `${journalSlug}.jpg`))
+    ? `/assets/images/og/journal/${journalSlug}.jpg` : null;
+  const ogImage = journalOg ? `${SITE_URL}${journalOg}` : (meta.ogImage ? `${SITE_URL}${meta.ogImage}` : `${SITE_URL}/assets/images/og/default-og.jpg`);
   // Responsive preload: the LCP image now ships a smaller "-sm" variant for narrow
   // viewports via srcset (see src/pages/**/*.html and scripts/process-images.js). A plain
   // `href`-only preload would always fetch the large desktop file regardless of viewport,
